@@ -6,8 +6,10 @@ Telas em **HTML puro, sem estilo**, geradas a partir das histórias em [`docs/sp
 
 ## Como abrir
 
+- **No celular (melhor para o teste):** https://mjarros.github.io/desconfia-software-engineering-bootcamp-mba-impacta/
 - No computador: abra `index.html` no navegador.
-- No celular (melhor para o teste): publique a pasta com GitHub Pages ou rode `npx serve prototype` na rede local e abra o endereço no celular.
+
+O GitHub Pages serve a branch `gh-pages`, que é uma cópia desta pasta. Ao mudar uma tela, copie os arquivos de `prototype/` para a raiz da `gh-pages` e faça push.
 
 ## Telas e histórias
 
