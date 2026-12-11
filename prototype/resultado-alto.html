@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Tela 3a · Resultado: risco alto. Histórias: HU-01, HU-02, HU-04, HU-05, HU-06 -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desconfia · Risco alto</title>
+</head>
+<body>
+  <main>
+    <h1>Risco ALTO: tem cara de golpe</h1>
+
+    <section id="avisar">
+      <p><a id="botao-avisar" href="#">Avisar meu contato de confiança</a></p>
+      <p id="sem-contato" hidden>Cadastre alguém de confiança para avisar. <a href="contato.html">Cadastrar agora</a></p>
+    </section>
+
+    <h2>Por que parece golpe</h2>
+    <ul id="sinais"></ul>
+
+    <h2>O que fazer agora</h2>
+    <ol>
+      <li>Não faça nenhum Pix nem clique em links desta mensagem.</li>
+      <li>Ligue para a pessoa ou empresa pelo número que você já conhece.</li>
+      <li>Se já pagou, ligue para o seu banco agora e peça o MED (Mecanismo Especial de Devolução do Pix).</li>
+    </ol>
+
+    <section>
+      <h2>Você ia pagar ou clicar em algo?</h2>
+      <p>
+        <button type="button" data-resposta="sim">Sim</button>
+        <button type="button" data-resposta="nao">Não</button>
+        <button type="button" data-resposta="prefiro-nao-dizer">Prefiro não dizer</button>
+      </p>
+      <p id="obrigado" hidden>Obrigado! Isso nos ajuda a melhorar.</p>
+    </section>
+
+    <p><a href="index.html">Analisar outra mensagem</a></p>
+  </main>
+
+  <script src="mock.js"></script>
+  <script>
+    const r = JSON.parse(sessionStorage.getItem('desconfia.resultado') || '{"risco":"alto","sinais":["Pede dinheiro ou Pix","Cria pressa para você agir sem pensar"]}');
+    document.getElementById('sinais').innerHTML = r.sinais.map(s => `<li>${s}</li>`).join('');
+    const contato = lerContato();
+    const botao = document.getElementById('botao-avisar');
+    if (contato) {
+      botao.textContent = `Avisar ${contato.nome}`;
+      botao.href = linkWhatsApp(contato, r.risco, r.sinais);
+      botao.target = '_blank';
+    } else {
+      botao.parentElement.hidden = true;
+      document.getElementById('sem-contato').hidden = false;
+    }
+    document.querySelectorAll('[data-resposta]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('obrigado').hidden = false;
+    }));
+  </script>
+</body>
+</html>

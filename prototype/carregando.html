@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Tela 2 · Analisando. História: HU-01.CA3 (indicador de carregamento) -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desconfia · Analisando</title>
+</head>
+<body>
+  <main>
+    <h1>Analisando a mensagem...</h1>
+    <p role="status">Isso leva poucos segundos.</p>
+  </main>
+  <script>
+    setTimeout(() => {
+      const r = JSON.parse(sessionStorage.getItem('desconfia.resultado') || '{"risco":"baixo"}');
+      location.href = `resultado-${r.risco}.html`;
+    }, 2000);
+  </script>
+</body>
+</html>

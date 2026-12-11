@@ -46,9 +46,9 @@ Todos operam agentes e revisam PRs. O papel define quem responde pelo artefato.
 
 | # | Entrega | Status |
 |---|---|---|
-| 01 | POD e papéis, Lean Canvas, hipótese, esqueleto do PRD, AGENTS.md v0 | em andamento |
-| 02 | Discovery, AI Canvas, MoSCoW, histórias com critérios de aceite, PRD v1 | — |
-| 03 | Protótipo HTML testado com 2+ usuários, ADR do design system, diário #1 | — |
+| 01 | POD e papéis, Lean Canvas, hipótese, esqueleto do PRD, AGENTS.md v0 | artefatos prontos; faltam nomes do POD |
+| 02 | Discovery, AI Canvas, MoSCoW, histórias com critérios de aceite, PRD v1 | artefatos prontos; faltam entrevistas |
+| 03 | Protótipo HTML testado com 2+ usuários, ADR do design system, diário #1 | telas prontas; falta teste com usuários |
 | 04 | C1 e C2 em LikeC4, ADRs, walking skeleton no ar com CI | — |
 | 05 | URL pública, fluxo ponta a ponta, testes e eval no CI, diário #2 | — |
 | 06 | Pitch com demo ao vivo | — |

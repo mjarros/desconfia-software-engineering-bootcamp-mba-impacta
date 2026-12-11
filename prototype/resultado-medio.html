@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Tela 3b · Resultado: risco médio. Histórias: HU-01, HU-02, HU-05 -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desconfia · Risco médio</title>
+</head>
+<body>
+  <main>
+    <h1>Risco MÉDIO: tenha cuidado</h1>
+
+    <h2>O que chamou atenção</h2>
+    <ul id="sinais"></ul>
+
+    <h2>O que fazer agora</h2>
+    <ol>
+      <li>Antes de pagar ou clicar, confirme com a pessoa ou empresa por outro canal.</li>
+      <li>Se tiver dúvida, peça ajuda a alguém de confiança.</li>
+    </ol>
+
+    <section>
+      <h2>Você ia pagar ou clicar em algo?</h2>
+      <p>
+        <button type="button" data-resposta="sim">Sim</button>
+        <button type="button" data-resposta="nao">Não</button>
+        <button type="button" data-resposta="prefiro-nao-dizer">Prefiro não dizer</button>
+      </p>
+      <p id="obrigado" hidden>Obrigado! Isso nos ajuda a melhorar.</p>
+    </section>
+
+    <p><a href="index.html">Analisar outra mensagem</a></p>
+  </main>
+
+  <script>
+    const r = JSON.parse(sessionStorage.getItem('desconfia.resultado') || '{"sinais":["Tem link para clicar"]}');
+    document.getElementById('sinais').innerHTML = r.sinais.map(s => `<li>${s}</li>`).join('');
+    document.querySelectorAll('[data-resposta]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('obrigado').hidden = false;
+    }));
+  </script>
+</body>
+</html>

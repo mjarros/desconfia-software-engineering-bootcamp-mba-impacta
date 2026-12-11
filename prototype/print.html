@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Tela 5 · Enviar print. História: HU-07 (Should). No protótipo, sempre simula risco alto. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desconfia · Enviar print</title>
+</head>
+<body>
+  <main>
+    <h1>Enviar o print da conversa</h1>
+    <p>Tire um print da mensagem e escolha a imagem aqui. A imagem não fica guardada.</p>
+    <form id="form-print">
+      <label for="imagem">Imagem (PNG ou JPG, até 5 MB)</label><br>
+      <input id="imagem" name="imagem" type="file" accept="image/png,image/jpeg" required><br>
+      <button type="submit">Analisar</button>
+    </form>
+    <p><a href="index.html">Prefiro colar o texto</a></p>
+  </main>
+  <script>
+    document.getElementById('form-print').addEventListener('submit', (e) => {
+      e.preventDefault();
+      sessionStorage.setItem('desconfia.resultado', JSON.stringify({
+        risco: 'alto',
+        sinais: ['Diz que trocou de número', 'Pede dinheiro ou Pix', 'Cria pressa para você agir sem pensar'],
+      }));
+      location.href = 'carregando.html';
+    });
+  </script>
+</body>
+</html>
