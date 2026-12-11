@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- Tela 1 · Início. Histórias: HU-01 (analisar texto), HU-07 (print, Should), HU-03 (contato) -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desconfia · Início</title>
+</head>
+<body>
+  <header>
+    <h1>Desconfia</h1>
+    <p>Recebeu uma mensagem estranha? Cole aqui antes de pagar ou clicar.</p>
+  </header>
+
+  <main>
+    <form id="form-analise">
+      <label for="mensagem">Cole a mensagem que você recebeu</label><br>
+      <textarea id="mensagem" name="mensagem" rows="8" cols="40" maxlength="4000"></textarea><br>
+      <p id="erro" role="alert" hidden>Cole uma mensagem para eu analisar.</p>
+      <button type="submit">Analisar</button>
+    </form>
+
+    <p><a href="print.html">Prefere enviar o print da conversa?</a></p>
+
+    <section>
+      <h2>Seu contato de confiança</h2>
+      <p id="contato-atual">Você ainda não tem um contato de confiança.</p>
+      <p><a href="contato.html" id="link-contato">Cadastrar alguém de confiança</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="privacidade.html">Como cuidamos dos seus dados</a></p>
+    <p><small>Protótipo para teste. A análise aqui é simulada.</small></p>
+  </footer>
+
+  <script src="mock.js"></script>
+  <script>
+    const contato = lerContato();
+    if (contato) {
+      document.getElementById('contato-atual').textContent = `${contato.nome} é seu contato de confiança.`;
+      document.getElementById('link-contato').textContent = 'Trocar ou apagar contato';
+    }
+    document.getElementById('form-analise').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const texto = document.getElementById('mensagem').value.trim();
+      if (!texto) { document.getElementById('erro').hidden = false; return; }
+      const resultado = analisar(texto);
+      sessionStorage.setItem('desconfia.resultado', JSON.stringify(resultado));
+      location.href = 'carregando.html';
+    });
+  </script>
+</body>
+</html>

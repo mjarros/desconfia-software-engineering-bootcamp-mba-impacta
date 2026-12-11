@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- Tela 3c · Resultado: risco baixo. Histórias: HU-01.CA2, HU-02.CA3 (nunca garantir 100%), HU-05 -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desconfia · Risco baixo</title>
+</head>
+<body>
+  <main>
+    <h1>Risco BAIXO: não encontrei sinais de golpe</h1>
+    <p>Isso não garante que a mensagem é segura. Se ela pedir dinheiro ou dados depois, analise de novo.</p>
+
+    <section>
+      <h2>Você ia pagar ou clicar em algo?</h2>
+      <p>
+        <button type="button" data-resposta="sim">Sim</button>
+        <button type="button" data-resposta="nao">Não</button>
+        <button type="button" data-resposta="prefiro-nao-dizer">Prefiro não dizer</button>
+      </p>
+      <p id="obrigado" hidden>Obrigado! Isso nos ajuda a melhorar.</p>
+    </section>
+
+    <p><a href="index.html">Analisar outra mensagem</a></p>
+  </main>
+  <script>
+    document.querySelectorAll('[data-resposta]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('obrigado').hidden = false;
+    }));
+  </script>
+</body>
+</html>
