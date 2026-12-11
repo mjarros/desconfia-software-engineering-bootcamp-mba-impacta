@@ -1,0 +1,52 @@
+// Desconfia · Arquitetura como código (LikeC4)
+// C1 (Contexto) desde o checkpoint 01. O C2 (Containers) entra no checkpoint 04.
+
+specification {
+  element person {
+    style {
+      shape person
+    }
+  }
+  element softwareSystem
+  element externalSystem {
+    style {
+      color muted
+    }
+  }
+}
+
+model {
+  usuario = person 'Usuário' {
+    description 'Recebe uma mensagem suspeita e quer saber se é golpe antes de pagar ou clicar. Primeiros adeptos: idosos.'
+  }
+
+  contatoConfianca = person 'Contato de confiança' {
+    description 'Familiar ou amigo avisado quando a análise dá risco alto.'
+  }
+
+  desconfia = softwareSystem 'Desconfia' {
+    description 'Analisa mensagens suspeitas com IA, explica o risco em linguagem simples e avisa um contato de confiança.'
+  }
+
+  llm = externalSystem 'API de IA (LLM com visão)' {
+    description 'Classifica o risco e gera a explicação a partir de texto ou imagem.'
+  }
+
+  notificacao = externalSystem 'Serviço de notificação' {
+    description 'Envia o alerta ao contato de confiança (e-mail no MVP, WhatsApp depois).'
+  }
+
+  usuario -> desconfia 'Envia texto ou print da mensagem e recebe a análise'
+  usuario -> desconfia 'Cadastra o contato de confiança'
+  desconfia -> llm 'Pede a análise de risco'
+  desconfia -> notificacao 'Dispara o alerta de risco alto'
+  notificacao -> contatoConfianca 'Entrega o alerta'
+}
+
+views {
+  view c1 {
+    title 'C1 · Contexto do Desconfia'
+    description 'O sistema, as personas e os sistemas externos.'
+    include *
+  }
+}
