@@ -32,15 +32,16 @@ model {
     description 'Classifica o risco e gera a explicação a partir de texto ou imagem.'
   }
 
-  notificacao = externalSystem 'Serviço de notificação' {
-    description 'Envia o alerta ao contato de confiança (e-mail no MVP, WhatsApp depois).'
+  whatsapp = externalSystem 'WhatsApp' {
+    description 'App do próprio usuário. O Desconfia abre a conversa com o contato de confiança e um texto pronto (link wa.me); o envio é feito pelo usuário.'
   }
 
   usuario -> desconfia 'Envia texto ou print da mensagem e recebe a análise'
-  usuario -> desconfia 'Cadastra o contato de confiança'
+  usuario -> desconfia 'Cadastra o contato de confiança (guardado só no aparelho)'
   desconfia -> llm 'Pede a análise de risco'
-  desconfia -> notificacao 'Dispara o alerta de risco alto'
-  notificacao -> contatoConfianca 'Entrega o alerta'
+  usuario -> whatsapp 'Envia o alerta de risco alto'
+  desconfia -> whatsapp 'Abre a conversa com o resumo da análise'
+  whatsapp -> contatoConfianca 'Entrega o alerta'
 }
 
 views {
